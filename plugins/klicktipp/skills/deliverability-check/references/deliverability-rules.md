@@ -11,7 +11,20 @@ Contents: Sender identity and DNS · Complaints · Bounces · Reading bounce pat
 - An email or signature without a sender address of its own sends from the account address — the address the KlickTipp account is registered with, not the first sender address; the same applies to the reply-to address. If the account address is a freemail address (often left from the purchase), every such signature is unusable and readiness reports a blocker, even while newsletters that set their sender explicitly still go out. Name this as the cause; the fix is an own-domain sender in each signature (`signatures`) or an own-domain account address (`account-setup`).
 - Which records are required, valid or duplicated is judged by `dns-setup`.
 - If required records are missing or broken (for example after a domain move, an expired domain or manual edits), KlickTipp can deactivate the sending domain. Emails then wait and are not sent. Treat this as a blocker.
-- DMARC `p=none` is not an error; mailbox providers accept it as the minimum. `quarantine` or `reject` is the ideal: recommend it once, without pressure; any change goes through `dns-setup`.
+- DMARC is a single TXT entry at `_dmarc.<domain>`, set where the domain's DNS is managed (the domain or DNS provider, not KlickTipp). There is one entry per domain: change the existing one, never add a second. It tells mailbox providers what to do with mail that claims to come from the domain but passes neither SPF nor DKIM for it:
+  - `p=none`: deliver it anyway and only report it. Not an error, and providers accept it as the minimum, but anyone can still send in the domain's name.
+  - `p=quarantine`: such mail goes to the spam folder.
+  - `p=reject`: such mail is refused. The goal: only the customer can send in the domain's name, which protects brand and domain. That protection weighs more than a few emails that fail on the way.
+- Reaching `reject` safely, step by step:
+  1. Keep `p=none` and add a report address (`rua=mailto:…`); this changes nothing about delivery. Mailbox providers then send daily reports as XML files that are hard to read by hand; a DMARC analysis service (for example DMARC Manager or Valimail) receives them and shows which services send with the domain, which emails fail and why.
+  2. Fix every own service that fails: each one that sends with the domain (own mailbox, billing, webinar or booking tools, KlickTipp) needs SPF and DKIM for it. Failing mail from sources the customer does not know is usually someone sending in the domain's name: exactly what DMARC is meant to stop.
+  3. Switch to `quarantine` and keep reading the reports.
+  4. Switch to `reject` once the reports show no own service failing.
+
+  Stay at each level until every own sending path is clean. How long that takes depends on how often the other services send: watch at least one full cycle of the rarest one, for example a monthly or quarterly invoice run. Leave out finer DMARC options such as `pct` or `sp`; they are for experts.
+- Mail that fails after tightening is not broken by DMARC: it shows a service that was never set up correctly, a blind spot that needs fixing anyway. Domains used for years with many tools hold the most such blind spots, so they benefit most from the reports first.
+- With several domains, go one domain at a time. An existing `quarantine` or `reject` is never lowered to the value the setup suggests.
+- Recommend this path once, without pressure, and say briefly in the same answer in plain words what the levels do, where the entry is changed and why the reports come first, so the customer can decide without fear of the change. The customer decides; the DNS change, including the report address, goes through `dns-setup`.
 - Advice: the sending domain should have a reachable website over https with a complete imprint, be registered for at least 30 days and match the brand in the emails.
 
 ## Complaints

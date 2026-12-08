@@ -37,6 +37,11 @@ This repository has its own version tags; each published version has its own ent
     knowledge-base links any more. The Gmail placement preview is no longer offered or run.
   - Description names complaint and bounce rates and sending again after a pause, which the
     skill did not pick up before.
+  - DMARC: `reject` is named as the goal, reached step by step: reports (`rua`) read with an
+    analysis service, own services fixed, then `quarantine`, then `reject`. The answer says in
+    plain words what the levels do and where the record is changed; mail that fails after
+    tightening is named as a service that was never set up, not as damage. Technical terms are
+    explained in one sentence for non-technical customers (tester feedback).
 - **Eval group `deliverability-check`** (tag `deliverability`): account check, complaint
   rate, sending again after a pause, placement test. The shared mock world gains a
   "Deliverability" section. Measured with two runs per case and model, `--ablation none`,

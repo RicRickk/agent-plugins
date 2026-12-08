@@ -41,6 +41,7 @@ Answer in the customer's language and form of address; choose the format that fi
 - keeps what the tools returned apart from your assessment, and ties each risk to a rule in the reference;
 - gives the most important next steps, each with who acts and which skill takes over;
 - names what the check could not see, such as live DNS, bounce reasons, external blocklists, or placement at a mailbox provider;
+- explains a technical term or a recommendation in one plain sentence when the customer is not a technician: what it means, where it is changed, what to check first;
 - does not promise inbox placement.
 
 State an impact only with a number behind it; without one, say what is unknown instead of estimating ("many contacts", "most emails").
