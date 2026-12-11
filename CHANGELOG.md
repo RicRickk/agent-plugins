@@ -21,6 +21,9 @@ This repository has its own version tags; each published version has its own ent
     unchanged and is never described as converted. Changing the setting needs approval and a
     read-back.
   - `tags/references/tools.md` lists `multiValue` and the account-settings tools.
+- `automation` routes tagging after months without opens or clicks to the passive-contact
+  setting in `tags`; a live test showed "mark inactive contacts automatically" loading `automation`
+  and building a flow.
 - `deliverability-check` routes the passive-contact tag to `tags`; `newsletter` no longer says
   there is no built-in inactive tag.
 - New eval case `tags/04-passiv-tag-ungeeignet`; tag `105` "Inaktiv alt" (multidimensional)
