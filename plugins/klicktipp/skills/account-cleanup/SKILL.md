@@ -41,12 +41,11 @@ Resolve the `accountId` once and pass it everywhere. Read `get-account-settings`
 
 ### 2 Tag inventory
 
-List manual tags with `search-tags` (`type: "tag"`, `limit: 200`), then `get-tag` for
-every one, several calls at a time. Read all of them before reporting; a tag that was not read goes
-into no bucket. `search-tags` returns at most the 200 newest tags and cannot page further: when
-`totalCount` is above 200, tell the customer before reading that the older tags — often the orphaned
-ones — stay unread, offer to add tags by name fragments they give (`query`), and report
-"X of `totalCount` read". Sort each manual tag into exactly one bucket:
+List manual tags with `search-tags` (`type: "tag"`, `limit: 200`), following `nextCursor` while
+`hasMore` is true, then `get-tag` for every one, several calls at a time. Read all of them before
+reporting; a tag that was not read goes into no bucket. With many tags (`totalCount` in the
+thousands) say the number and the time it takes before reading, and report "X of `totalCount` read"
+if the reading stops early. Sort each manual tag into exactly one bucket:
 
 | Bucket | Criterion | Group |
 |---|---|---|
@@ -111,11 +110,12 @@ Offer only these. Each needs its own confirmation for named objects after the pr
 | Set up the passive-contact setting | tag, months (default 6), effect: a nightly job tags matching contacts, which can start automations that tag triggers | `update-account-settings`, then `get-account-settings` |
 
 **Passive-contact tag requirements.** The setting accepts only a manual **universal** tag
-(`multiValue: false`), and the tools cannot create one (see `tags`). So: find universal manual tags with `search-tags` (`type: "tag"`, `multiValue: false`) and
-propose one whose name fits; use it only when the customer picks it. Otherwise ask the customer to
-create a manual tag in the app and set it to universal there, then read it back with `get-tag`
-(`multiValue: false`) before the update. Check its `usedBy`: whatever uses it will start for every
-contact the nightly job tags.
+(`multiValue: false`). Find universal manual tags with `search-tags` (`type: "tag"`,
+`multiValue: false`) and propose one whose name fits; use it only when the customer picks it.
+Otherwise offer a new one (default name `Inactive`): after the yes, `create-manual-tag` with
+`multiValue: false`, then `get-tag` to read back `multiValue: false` before the update. A
+multidimensional tag cannot be switched to universal here; do not reuse one. Check the chosen tag's
+`usedBy`: whatever uses it will start for every contact the nightly job tags.
 
 Not offered here: deleting or unsubscribing contacts (ground rule 4; a single named contact →
 `contacts`). Route to the app: merging or rejecting duplicates, renaming or merging tags.

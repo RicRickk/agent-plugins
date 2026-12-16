@@ -19,7 +19,9 @@ This repository has its own version tags; each published version has its own ent
   that look-alike tags are no current count. Not opening is never a reason to delete a contact.
   Afterwards it carries out only single confirmed steps: deleting an orphaned manual tag, marking
   inactive contacts with a new tag, and setting up the passive-contacts setting, which accepts a
-  universal manual tag only — one the tools cannot create, so the customer creates it in the app.
+  universal manual tag only; the skill proposes an existing universal tag or, after a yes, creates
+  one with `create-manual-tag` (`multiValue: false`). The tag inventory follows `search-tags`
+  pages, so accounts with more than 200 manual tags are read in full.
 - **`newsletter`: the passive-contact tag is KlickTipp's own inactivity marker.** The skill said
   there was no built-in inactive tag; it now proposes the `passiveContactTag` from
   `get-account-settings` as the exclusion tag.
