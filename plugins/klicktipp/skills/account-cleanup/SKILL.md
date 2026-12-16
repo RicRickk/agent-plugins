@@ -107,22 +107,13 @@ Offer only these. Each needs its own confirmation for named objects after the pr
 |---|---|---|
 | Delete orphaned manual tags | exactly the tags to be deleted: name, ID, 0 contacts, no `usedBy`, how many, gone for good; unsure tags never in it | `delete-manual-tag` per confirmed tag; `search-tags` to verify; report refusals with their dependencies |
 | Mark inactive contacts (approximation only) | new manual tag name (default `Cleanup \| Inactive`), number of contacts, that the new tag starts nothing because nothing uses it | `create-manual-tag`, then `tag-contacts` (up to 500 contacts per call) without `confirm` as preview, with `confirm: true` after the yes |
-| Set up the passive-contact setting | tag, months (default 6), effect: a nightly job tags matching contacts, which can start automations that tag triggers | `update-account-settings`, then `get-account-settings` |
-
-**Passive-contact tag requirements.** The setting accepts only a manual **universal** tag
-(`multiValue: false`). Find universal manual tags with `search-tags` (`type: "tag"`,
-`multiValue: false`) and propose one whose name fits; use it only when the customer picks it.
-Otherwise offer a new one (default name `Inactive`): after the yes, `create-manual-tag` with
-`multiValue: false`, then `get-tag` to read back `multiValue: false` before the update. A
-multidimensional tag cannot be switched to universal here; do not reuse one. Check the chosen tag's
-`usedBy`: whatever uses it will start for every contact the nightly job tags.
+| Set up the passive-contact setting | as `tags` describes it (tag for inactive contacts): a universal manual tag, months, what uses the tag | as `tags` describes it |
 
 Not offered here: deleting or unsubscribing contacts (ground rule 4; a single named contact →
 `contacts`). Route to the app: merging or rejecting duplicates, renaming or merging tags.
 
 ## Known behaviour worth telling the user
 
-- The passive-contact tag appears only after the next nightly run, not right after setting it up.
 - Counts come from `get-tag` (`contactCount`); `search-contacts` gives no total.
 
 ## Boundaries

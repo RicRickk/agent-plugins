@@ -18,16 +18,12 @@ This repository has its own version tags; each published version has its own ent
   account's passive-contacts setting; where none is set, the skill offers to set it up and says
   that look-alike tags are no current count. Not opening is never a reason to delete a contact.
   Afterwards it carries out only single confirmed steps: deleting an orphaned manual tag, marking
-  inactive contacts with a new tag, and setting up the passive-contacts setting, which accepts a
-  universal manual tag only; the skill proposes an existing universal tag or, after a yes, creates
-  one with `create-manual-tag` (`multiValue: false`). The tag inventory follows `search-tags`
-  pages, so accounts with more than 200 manual tags are read in full.
-- **`newsletter`: the passive-contact tag is KlickTipp's own inactivity marker.** The skill said
-  there was no built-in inactive tag; it now proposes the `passiveContactTag` from
-  `get-account-settings` as the exclusion tag.
+  inactive contacts with a new tag, and setting up the passive-contacts setting as `tags`
+  describes it. The tag inventory follows `search-tags` pages, so accounts with more than 200
+  manual tags are read in full.
 - **`tags`, `contacts`, `deliverability-check`: an account-wide cleanup routes to `account-cleanup`.**
-  `deliverability-check` keeps reading the passive-contacts setting; setting it up or changing it,
-  and building an inactive segment, now go to `account-cleanup` instead of `account-setup` and `tags`.
+  `deliverability-check` keeps reading the passive-contacts setting and routes building an
+  inactive segment to `account-cleanup`; the passive-contact tag itself stays with `tags`.
 
 ## 0.36.6 — 2026-12-02
 
