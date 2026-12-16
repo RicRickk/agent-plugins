@@ -79,8 +79,7 @@ they receive nothing anyway and are not a cleanup target of this skill.
 **Passive-contact tag set** (`passiveContactTag` not empty): this is KlickTipp's own inactivity marker.
 Report its name, the months, and its `contactCount` from `get-tag`. Inactive contacts are already
 marked; no further tagging is needed. Name the limits: automatic opens by mail apps (such as Apple
-Mail Privacy Protection) make some inactive contacts look active, and contacts subscribed less than
-the set months ago are judged from their sign-up date.
+Mail Privacy Protection) make some inactive contacts look active.
 
 **Not set:** say so, and offer to set it up (step 6). Contacts on tags that look like an inactivity
 marker are no current count: nobody can tell from the account who set them or when.
@@ -106,8 +105,8 @@ Offer only these. Each needs its own confirmation for named objects after the pr
 | Step | Preview before | Tool, then read back |
 |---|---|---|
 | Delete orphaned manual tags | exactly the tags to be deleted: name, ID, 0 contacts, no `usedBy`, how many, gone for good; unsure tags never in it | `delete-manual-tag` per confirmed tag; `search-tags` to verify; report refusals with their dependencies |
-| Mark inactive contacts (approximation only) | new manual tag name (default `Cleanup \| Inactive`), number of contacts, that the new tag starts nothing because nothing uses it | `create-manual-tag`, then `tag-contacts` (up to 500 contacts per call) without `confirm` as preview, with `confirm: true` after the yes |
-| Set up the passive-contact setting | as `tags` describes it (tag for inactive contacts): a universal manual tag, months, what uses the tag | as `tags` describes it |
+| Set up the passive-contact setting (preferred) | load skill `tags` (tag for inactive contacts) first; in short: universal manual tag, months, what uses the tag, old and new value | per `tags`: `create-manual-tag` with `multiValue: false` if a new tag is needed, `update-account-settings`, then `get-account-settings` |
+| Mark inactive contacts (approximation only, when the customer wants a list today) | new manual tag name (default `Cleanup \| Inactive`), number of contacts, that the new tag starts nothing because nothing uses it, and that it is a one-off snapshot: a later open does not remove it | `create-manual-tag`, then `tag-contacts` (up to 500 contacts per call) without `confirm` as preview, with `confirm: true` after the yes; above 200 pairs the rest is queued, so repeat the preview until nothing is pending and never confirm twice |
 
 Not offered here: deleting or unsubscribing contacts (ground rule 4; a single named contact →
 `contacts`). Route to the app: merging or rejecting duplicates, renaming or merging tags.

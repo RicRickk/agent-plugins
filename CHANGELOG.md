@@ -21,9 +21,8 @@ This repository has its own version tags; each published version has its own ent
   inactive contacts with a new tag, and setting up the passive-contacts setting as `tags`
   describes it. The tag inventory follows `search-tags` pages, so accounts with more than 200
   manual tags are read in full.
-- **`tags`, `contacts`, `deliverability-check`: an account-wide cleanup routes to `account-cleanup`.**
-  `deliverability-check` keeps reading the passive-contacts setting and routes building an
-  inactive segment to `account-cleanup`; the passive-contact tag itself stays with `tags`.
+- **`tags`, `contacts`: an account-wide cleanup routes to `account-cleanup`.** The passive-contact
+  tag itself stays with `tags`.
 
 ## 0.36.6 — 2026-12-02
 
