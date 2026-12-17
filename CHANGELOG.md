@@ -9,6 +9,18 @@ This repository has its own version tags; each published version has its own ent
 
 ## 0.37.0 — 2026-12-02
 
+- **`email` references point at files that exist.** Six links in `references/authoring.md`,
+  `existing-html.md` and `styling.md` read `references/blocks.md`, `references/html-authoring.md`,
+  `references/document-skeleton.json` and `references/simple-schema/`. The files sit next to them,
+  so the links resolved to `email/references/references/…`; they now name the sibling directly.
+- **Two count limits dropped, the brevity they asked for kept.** The HTML output note in
+  `email/SKILL.md` is "a short note" instead of "at most two sentences"; the exploratory brief in
+  `newsletter/SKILL.md` stays "one short question" without "at most four parts".
+- **The content-replacement failure is told in the present tense** (`email/SKILL.md`,
+  `references/content-replacement.md`). Rule and failure pattern are unchanged.
+- All from a prompt audit of the seventeen skills. The pinned date in
+  `references/adding-blocks.md` stays: the retired tool names there keep an agent from inventing them.
+
 - **New skill `account-cleanup`: a read-only cleanup analysis of the whole account** (MCAEM-242).
   It sorts the account into four groups — orphaned tags, technical or campaign-relevant tags,
   likely duplicate contacts and inactive contacts — each with its criterion, and ends with a
