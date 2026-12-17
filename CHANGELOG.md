@@ -7,7 +7,7 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
-## 0.36.7 — 2026-12-17
+## 0.36.9 — 2026-12-17
 
 - **Package cleaned up for the Claude plugin directory review** (MCAEM-116; 0.36.6 was
   refused).
