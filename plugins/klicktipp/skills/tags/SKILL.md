@@ -33,6 +33,8 @@ Assignment is a separate contact change. Resolve the contact and manual tag IDs 
 
 Renaming changes the displayed name wherever the tag is used, although references keep its ID. Review usedBy and report material dependencies. Deleting removes the tag from every contact and cannot be undone; delete only an explicitly identified tag; name it back, explain the impact and obtain the user's confirmation first. The server refuses tags still used by dependent objects. After an unclear create response, search before retrying.
 
+An account-wide review of which tags can go → skill `account-cleanup`; deleting one named tag stays here.
+
 ## Tag for inactive contacts
 
 KlickTipp tags inactive contacts itself through the account settings passiveContactTag and passiveContactAfterMonths (1–6). Read them with get-account-settings and use this setting instead of building an automation for the same purpose. A nightly run tags subscribed, not hard-bounced email contacts that opened nothing in that period (a click counts as an open), counted from the subscription date if they never opened. The next open or click removes the tag at once. Tagging starts every automation triggered by this tag; check the tag's usedBy and say so before choosing it.

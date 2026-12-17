@@ -7,6 +7,23 @@ repository.
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
+## 0.37.0 — 2026-12-02
+
+- **New skill `account-cleanup`: a read-only cleanup analysis of the whole account** (MCAEM-242).
+  It sorts the account into four groups — orphaned tags, technical or campaign-relevant tags,
+  likely duplicate contacts and inactive contacts — each with its criterion, and ends with a
+  prioritised recommendation. A tag is classified by `get-tag` (contacts, `usedBy`, test-contact
+  and passive-contact role), never by its name; tags still on contacts but used by nothing are
+  marked unsure, because an external tool may still set them. Inactive contacts come from the
+  account's passive-contacts setting; where none is set, the skill offers to set it up and says
+  that look-alike tags are no current count. Not opening is never a reason to delete a contact.
+  Afterwards it carries out only single confirmed steps: deleting an orphaned manual tag, marking
+  inactive contacts with a new tag, and setting up the passive-contacts setting as `tags`
+  describes it. The tag inventory follows `search-tags` pages, so accounts with more than 200
+  manual tags are read in full.
+- **`tags`, `contacts`: an account-wide cleanup routes to `account-cleanup`.** The passive-contact
+  tag itself stays with `tags`.
+
 ## 0.36.7 — 2026-12-10
 
 - **`tags` offers a universal tag for the passive-contact setting** (MCAEM-522).
