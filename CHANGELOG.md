@@ -18,6 +18,11 @@ This repository has its own version tags; each published version has its own ent
   calls a field unused or empty, and puts no field on a delete list or in the recommendation. It
   gives the number of fields by type, the fields a webhook sends and near-identical names; the full
   list on request. Changing or deleting a named field stays with `custom-fields`.
+- **Passive-contact setup asks twice** (MCAEM-587). In acceptance testing the agent created the
+  universal tag without asking and changed the setting in the same turn. `tags` now makes it two
+  confirmed steps: the new tag (name, universal, unused) first, then the setting with old and new
+  tag, months and what the tag starts. Asking for the setup, or a yes to the tag, does not approve
+  the setting. The `account-cleanup` row for this step says the same.
 
 ## 0.37.0 — 2026-12-02
 

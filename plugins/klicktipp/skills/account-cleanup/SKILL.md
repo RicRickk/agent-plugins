@@ -121,7 +121,7 @@ Offer only these. Each needs its own confirmation for named objects after the pr
 | Step | Preview before | Tool, then read back |
 |---|---|---|
 | Delete orphaned manual tags | exactly the tags to be deleted: name, ID, 0 contacts, no `usedBy`, how many, gone for good; unsure tags never in it | `delete-manual-tag` per confirmed tag; `search-tags` to verify; report refusals with their dependencies |
-| Set up the passive-contact setting (preferred) | load skill `tags` (tag for inactive contacts) first; in short: universal manual tag, months, what uses the tag, old and new value | per `tags`: `create-manual-tag` with `multiValue: false` if a new tag is needed, `update-account-settings`, then `get-account-settings` |
+| Set up the passive-contact setting (preferred) | load skill `tags` (tag for inactive contacts) first and follow its two confirmed steps: the new universal tag if needed, then the setting, each with its own yes. The request for the setup approves neither step | per `tags` |
 | Mark inactive contacts (approximation only, when the customer wants a list today) | new manual tag name (default `Cleanup \| Inactive`), number of contacts, that the new tag starts nothing because nothing uses it, and that it is a one-off snapshot: a later open does not remove it | `create-manual-tag`, then `tag-contacts` (up to 500 contacts per call) without `confirm` as preview, with `confirm: true` after the yes; above 200 pairs the rest is queued, so repeat the preview until nothing is pending and never confirm twice |
 
 Not offered here: deleting or unsubscribing contacts (ground rule 4; a single named contact →
