@@ -21,5 +21,5 @@ are untouchable.
 
 ### `tag-contact` · `untag-contact`
 Can start or change campaigns, autoresponders and outbound events immediately. `referenceId`
-defaults to 0; for a multidimensional tag establish the intended reference first. Removing a tag
-unsubscribes nobody.
+defaults to 0; for a multidimensional tag establish the reference first, as `../SKILL.md` describes.
+Removing a tag unsubscribes nobody.
