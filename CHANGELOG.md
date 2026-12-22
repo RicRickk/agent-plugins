@@ -18,6 +18,10 @@ This repository has its own version tags; each published version has its own ent
   filter, so a multidimensional one is found too.
 - **`search-tags` pages in full.** The tool notes say to follow `nextCursor` before calling a list
   complete.
+- **`tags` can assign a multidimensional tag** (MCAEM-607). The skill asked for the intended
+  reference without saying how to find it, so the in-app chat created the tag and did not assign it.
+  It now confirms the reference with `get-contact`, never asks the user for a reference ID, and
+  changes nothing if no reference can be confirmed.
 
 ## 0.37.0 — 2026-12-02
 
