@@ -29,12 +29,8 @@ This repository has its own version tags; each published version has its own ent
   later message. Tags whose name or description points to an external tool, a purchase, a consent
   or an unsubscribe reason never go on that list. `account-cleanup` no longer offers to delete
   contacts.
-- **A new tag is also assigned** (MCAEM-607). `tags` required a proven `referenceId` without saying
-  how to get one. It now says: `get-contact` returns the main address of a reference; if it is the
-  requested one, use that reference, otherwise ask instead of guessing.
 - **`tags` names assigning, removing and deleting in its description**, so that a short "delete tag
-  X" loads the skill. It also takes over the passive-contact wording already live in the in-app
-  chat: mass start on the first nightly run, 6 months as the proposal, multidimensional tags.
+  X" loads the skill.
 
 ## 0.37.0 — 2026-12-02
 
