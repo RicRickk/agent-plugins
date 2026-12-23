@@ -27,8 +27,11 @@ This repository has its own version tags; each published version has its own ent
   contacts" was read as the confirmation, so orphaned tags were deleted without a question.
   `account-cleanup` and `tags` now show every tag concerned first and delete only after a yes in a
   later message. Tags whose name or description points to an external tool, a purchase, a consent
-  or an unsubscribe reason never go on that list. `account-cleanup` no longer offers to delete
-  contacts.
+  or an unsubscribe reason never go on the `account-cleanup` list, and that skill no longer offers
+  to delete contacts. An answer that names only some of the listed tags for deletion is the yes for
+  exactly those, and one that excepts some is the yes for the other tags the question proposed to
+  delete, never for a tag the agent advised against; a tag that was not on the list needs an updated
+  list and a new question.
 - **`tags` names assigning, removing and deleting in its description**, so that a short "delete tag
   X" loads the skill.
 
