@@ -18,7 +18,7 @@ read tags + settings + duplicates + newsletters + fields → four groups + field
 
 1. Read first, change nothing during the analysis.
 2. A name decides nothing. Classify a tag by `get-tag` (`type`, `contactCount`, `usedBy`, `isTestContactTag`), never by how it is called. A name or description can only raise doubt, never clear a tag for deletion.
-3. A request to delete is not the confirmation, and neither is the report. After every such request, whether for one tag, "all orphaned tags" or "all tags with 0 contacts", show the deletion list (step 7) and ask; delete only after a yes given to that list, in a later message. The client's approval card does not replace this question. If the customer answers that question by naming only some of the listed tags for deletion, this is the yes for exactly the named tags; if they except some, it is the yes for the other tags the question proposed to delete. Do not ask again. A question or an unclear reply is not a yes: delete nothing and clarify. If they add a tag that was not on the list, delete nothing yet, show the updated list and ask again; an unsure, used or protected tag does not join it, say why.
+3. A request to delete is not the confirmation, and neither is the report. After every such request, whether for one tag, "all orphaned tags" or "all tags with 0 contacts", show the deletion list (step 7) and ask; delete only after a yes given to that list, in a later message. The client's approval card does not replace this question. If the customer answers that question by naming only some of the listed tags for deletion, this is the yes for exactly the named tags; if they except some, it is the yes for the other tags the question proposed to delete. Do not ask again. A question or an unclear reply is not a yes: delete nothing and clarify. The list is only the tags the question proposed to delete; unsure or kept tags mentioned beside it are not on it. If the reply asks to delete any tag that was not on the list, by exact name or as a group, delete nothing yet, including the listed ones: show the updated list and ask again. An unsure tag joins the list, with the reason you held it back, only after the customer names it or asks for the unsure ones; a general request such as "all tags with 0 contacts" leaves it out; a tag in use or protected never joins it, say why.
 4. Not opening is no reason to delete a contact. Deleting removes the contact's history, including subscription, consent and unsubscribe records, and the customer may have retention duties. Recommend marking, re-engaging or excluding from sends. Deleting or unsubscribing contacts is not a step of this skill: do not offer it, not even for contact IDs the customer would supply.
 5. Duplicates are merged or rejected in the app only.
 6. Keep what the account could not tell you apart from what it did: say what was not read and why.
@@ -61,11 +61,11 @@ technical by definition; count them, do not inventory them one by one.
 
 A tag that fits "orphaned" is **unsure** instead if its name or description points to an external
 tool, a purchase, a consent or an unsubscribe reason: list it there with that reason, never on the
-deletion list. Without such a sign it stays orphaned.
+first deletion list (ground rule 3). Without such a sign it stays orphaned.
 
 For **unsure** tags say why: KlickTipp cannot see whether an external tool (API, n8n, Make, Zapier, a
 shop) still sets the tag, and a tag may document something worth keeping, such as a purchase, a
-consent or an unsubscribe reason. Do not offer to delete them. If the customer knows the reason and names one for deletion, handle it on its own as `tags` describes, with its real contact count.
+consent or an unsubscribe reason. Do not offer to delete them. If the customer asks for one, follow ground rule 3.
 
 Near-identical names (`_1`, `Passiv` / `Passiv_1`) are a hint for the customer, not a merge. There is
 no merge tool; merging means re-tagging contacts and changing every reference.
@@ -124,7 +124,7 @@ Offer only these. Each needs its own confirmation for named objects after the pr
 
 | Step | Preview before | Tool, then read back |
 |---|---|---|
-| Delete orphaned manual tags | the deletion list in its own message: how many, then every tag with name and ID, 0 contacts, no use, gone for good, ending in one question; never shortened to examples, never with unsure tags | `delete-manual-tag` per confirmed tag; `search-tags` to verify; report refusals with their dependencies |
+| Delete orphaned manual tags | the deletion list in its own message: how many, then every tag with name, ID and its contact count, no use in KlickTipp, gone for good, ending in one question; never shortened to examples; an unsure tag only as ground rule 3 allows | `delete-manual-tag` per confirmed tag; `search-tags` to verify; report refusals with their dependencies |
 | Set up the passive-contact setting (preferred) | load skill `tags` (tag for inactive contacts) first and follow its two confirmed steps: the new universal tag if needed, then the setting, each with its own yes. The request for the setup approves neither step | per `tags` |
 | Mark inactive contacts (approximation only, when the customer wants a list today) | new manual tag name (default `Cleanup \| Inactive`), number of contacts, that the new tag starts nothing because nothing uses it, and that it is a one-off snapshot: a later open does not remove it | `create-manual-tag` with `multiValue: false`, then `tag-contacts` (up to 500 contacts per call) without `confirm` as preview, with `confirm: true` after the yes; above 200 pairs the rest is queued, so repeat the preview until nothing is pending and never confirm twice |
 
