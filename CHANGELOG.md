@@ -31,7 +31,9 @@ This repository has its own version tags; each published version has its own ent
   delete contacts. An answer that names only some of the listed tags for deletion is the yes for
   exactly those, and one that excepts some is the yes for the other tags the question proposed to
   delete. If the answer asks for a tag that was not on the list, nothing is deleted yet: the updated
-  list, now with a named unsure tag and the reason it was held back, needs its own yes.
+  list, now with a named unsure tag and the reason it was held back, needs its own yes. That also
+  holds for "yes, and X too". The agent no longer suggests such a reply; it says that unsure tags
+  stay and that a new list comes first.
 - **`tags` names assigning, removing and deleting in its description**, so that a short "delete tag
   X" loads the skill.
 
