@@ -17,7 +17,7 @@ The gate passes with either a confirmed reusable profile or the confirmed facts 
 
 ## Confirm the company and source
 
-Identify the marketing company or brand before deriving context. If the account's Personal Information is readable, it holds contract data; use it only as a fallback when no other company data is available. Treat it, memories and verified sending domains as candidates. An agency account can represent several clients. Do not reuse context across companies, brands or accounts without confirmation.
+Identify the marketing company or brand before deriving context. If the account's Personal Information is readable, it holds contract data; use it only as a fallback when no other company data is available. Treat it and verified sending domains as candidates. An agency account can represent several clients. Do not reuse context across companies, brands or accounts without confirmation.
 
 When a sending domain is selected, use it as a routing candidate, not identity proof. If several domains are relevant, ask which one belongs to the task. If a candidate comes from Gmail, GMX, web.de or another freemail address, do not inspect that provider domain. Ask for the customer's own domain or company homepage. Confirm the exact website because a sending or technical subdomain can differ from it.
 

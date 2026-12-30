@@ -36,3 +36,6 @@ jobs:
       # server or installs a provider CLI. That text came back more than once.
       - name: Package holds nothing the directory refuses
         run: python3 .github/scripts/check_package.py
+
+      - name: Eval mocks are up to date
+        run: python3 tools/build-mocks.py --check

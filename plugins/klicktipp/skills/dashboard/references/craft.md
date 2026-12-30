@@ -5,7 +5,7 @@ that is the point: a report is opened weeks later, often offline.
 
 ## Contents
 
-- The artifact frame
+- The page frame
 - Colour layer
 - Type
 - The tile
@@ -14,15 +14,15 @@ that is the point: a report is opened weeks later, often offline.
 - Layout
 - Check before it goes out
 
-## The artifact frame
+## The page frame
 
-**Write the page without a document frame.** No `<!DOCTYPE>`, `<html>`, `<head>` or `<body>` — the
-artifact environment supplies those, and a second one inside is an error. Start with `<title>` and
-`<style>`, then the content. The `<title>` is the name in the tab and the gallery: a short proper
+**The frame depends on where the page goes.** A client that publishes or embeds the page may supply
+`<!DOCTYPE>`, `<html>`, `<head>` and `<body>` itself, and a second one inside is an error: start with
+`<title>` and `<style>`, then the content. A page saved as an `.html` file needs the complete frame. The `<title>` is the name in the tab and the gallery: a short proper
 name like "Newsletter report September", not a description.
 
-**Loading is blocked, not merely discouraged.** External scripts are allowed from a few CDNs only,
-and stylesheets, images and `fetch` from anywhere else are blocked **without a visible error** — a
+**Load nothing from outside.** Clients that show a page often block external scripts, stylesheets,
+images and `fetch` **without a visible error**, and a saved file may be opened offline — a
 chart library from an arbitrary host simply does not load and the page stays empty there. Hence:
 SVG by hand, CSS and JS inline, fonts from the fallback chain.
 
@@ -31,7 +31,7 @@ SVG by hand, CSS and JS inline, fonts from the fallback chain.
 Define colours **once** as CSS variables and use only the names afterwards. Never a hex colour in
 the markup — otherwise there is no second mode.
 
-**As an artifact the viewer has three theme states, not two.** An explicit choice sets
+**A viewer with a theme toggle has three states, not two.** An explicit choice sets
 `data-theme="dark"` or `="light"` on the root; the "System" default sets nothing and
 `prefers-color-scheme` decides. Writing only the media query builds a page that ignores the toggle.
 So three blocks:

@@ -17,15 +17,15 @@ The same mirrors were removed from the skills in 0.29.17 for the same reason. So
 suite runs without it in CI and in a fresh clone, with the permissive placeholder
 schema, and whoever wants the real descriptions and schemas runs this script first.
 
-This script lives outside the plugin folder on purpose: the plugin directory accepts
-Markdown, text, JSON, YAML and a few image formats there, and no executable scripts.
+The suite and its scripts live outside the plugin folder on purpose: the published package
+holds only what a user needs. tools/run-evals.py puts both together for a run.
 """
 import json, sys, urllib.request
 from pathlib import Path
 
 SRC = "https://developers.klicktipp.com/page-data/shared/api-docs-mcp-tools.json.json"
 CAP = 1024 * 1024
-EVALS = Path(__file__).resolve().parent.parent / "plugins" / "klicktipp" / "evals"
+EVALS = Path(__file__).resolve().parent.parent / "evals"
 OUT = EVALS / "mocks" / "klicktipp" / "_tools.json"
 
 with_output = "--no-output-schema" not in sys.argv[1:]

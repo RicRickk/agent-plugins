@@ -26,15 +26,15 @@ commit a staging or local endpoint into a manifest or `.mcp.json`.
 ## The plugin directory ships no executable code
 
 `plugins/klicktipp/` accepts Markdown, text, JSON, YAML and a few image formats. A script
-there is rejected. That is why the eval suite's generators live in
-[`tools/`](tools/) at the repository root while everything they *write* stays inside the
-plugin. Keep that split: if you need a new generator, it goes in `tools/`.
+there is rejected. The eval suite does not ship either: it lives in [`evals/`](evals/) and its
+scripts in [`tools/`](tools/), both at the repository root. Keep that split, so the package
+holds only what a user needs.
 
 ## What the package must not contain
 
 The plugin directory runs an automatic policy check on every version. 0.36.6 was refused
 because `dns-setup` offered DNS hosts' own MCP servers and CLIs. Keep these out of every
-file under `plugins/`, skills, references, READMEs and evals alike:
+file under `plugins/`, skills, references and READMEs alike:
 
 - an MCP server the plugin does not declare in its own `.mcp.json`: no address, no
   install or connect step, no recommendation to add one;
@@ -52,7 +52,7 @@ removed here can stay there.
 
 ## Skills
 
-`plugins/klicktipp/skills/<name>/SKILL.md`, seventeen of them, each with its own
+`plugins/klicktipp/skills/<name>/SKILL.md`, eighteen of them, each with its own
 `references/`. A skill's frontmatter `description` is what makes it fire, so changing it
 changes behaviour — check the eval suite afterwards, not just the prose.
 
@@ -62,19 +62,18 @@ match the voice of the file you are editing.
 
 ## The eval suite
 
-[`plugins/klicktipp/evals/`](plugins/klicktipp/evals/) — behaviour cases run with
-`claude plugin eval`. Read [`evals/README.md`](plugins/klicktipp/evals/README.md) before
-touching it; the essentials:
+[`evals/`](evals/) — behaviour cases run with `claude plugin eval` through
+[`tools/run-evals.py`](tools/run-evals.py). Read [`evals/README.md`](evals/README.md)
+before touching it; the essentials:
 
 - Every case runs twice, with the plugin and without, so the number that matters is **Δ**.
-- **From inside a Claude Code session**, strip the injected token or the child fails with
-  `401 Invalid bearer token`:
+- `claude plugin eval` reads cases only from inside the plugin folder. The script copies
+  plugin and suite into a temporary folder, runs there, brings the results back to
+  `evals/results/`, and strips the token a parent Claude Code session injects:
   ```bash
-  cd plugins/klicktipp && env -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
-    -u CLAUDE_CODE_CHILD_SESSION claude plugin eval . --tag core \
-    --ablation with-without --judge-model haiku --no-publish
+  python3 tools/run-evals.py --tag core --ablation with-without --judge-model haiku
   ```
-- `--tag core` is the twelve guard cases, the everyday run. Drop it for all 33 before a
+- `--tag core` is the twelve guard cases, the everyday run. Drop it for all 41 before a
   release or after touching a skill the core set does not reach.
 - The judge must not be the model under test — a model prefers its own output.
 - Mocks are generated, never hand-edited: `python3 tools/build-mocks.py` from the root,
@@ -104,7 +103,7 @@ prefix, on the release commit:
 git tag 0.36.0 && git push origin 0.36.0
 ```
 
-`.github/workflows/release.yml` checks the tag against both manifests, revalidates, takes
+`.github/workflows/release.yml` checks the tag against all three manifests, revalidates, takes
 the notes from that version's changelog section and attaches the zip. A tag without a
 changelog section, or one that disagrees with the manifests, publishes nothing.
 

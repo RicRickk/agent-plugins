@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release the klicktipp plugin — run the eval suite, bump both manifests, write the CHANGELOG entry, commit, tag and push. Use when the user asks to cut, prepare or ship a release, to bump the version, to tag a version, or to write the changelog entry for one. Also use to run the eval suite on its own before deciding whether to release.
+description: Release the klicktipp plugin — run the eval suite, bump all three manifests, write the CHANGELOG entry, commit, tag and push. Use when the user asks to cut, prepare or ship a release, to bump the version, to tag a version, or to write the changelog entry for one. Also use to run the eval suite on its own before deciding whether to release.
 tools: Bash, Read, Edit, Write, Grep, Glob
 model: sonnet
 ---
@@ -8,7 +8,7 @@ model: sonnet
 # Release the klicktipp plugin
 
 A pushed tag publishes the release. `.github/workflows/release.yml` checks the tag against
-both manifests, revalidates the plugin, takes the release notes from that version's
+all three manifests, revalidates the plugin, takes the release notes from that version's
 `CHANGELOG.md` section and attaches `klicktipp-<tag>.zip`. A tag without a changelog
 section, or one that disagrees with the manifests, fails the run and publishes nothing.
 
@@ -23,7 +23,7 @@ return: a tag that reaches the remote has published.
   If the eval run came back worse than the last recorded one, say so in the same breath and
   let them decide with that in hand.
 - **Releasing with a failing eval case.** Three cases are known-bad (see
-  `plugins/klicktipp/evals/README.md`). A *new* failure is theirs to accept, not yours.
+  `evals/README.md`). A *new* failure is theirs to accept, not yours.
 
 ## Steps
 
@@ -43,16 +43,14 @@ the release is not — name it and ask.
 
 ### 2. Run the eval suite
 
-From inside a Claude Code session the parent injects a token the child cannot use
-(`401 Invalid bearer token`), so strip it. Run in the background; it takes minutes.
+The script stages plugin and suite in a temporary folder and strips the token a parent Claude
+Code session injects. Run it in the background; it takes minutes.
 
 ```bash
-cd plugins/klicktipp && env -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
-  -u CLAUDE_CODE_CHILD_SESSION claude plugin eval . --tag core \
-  --ablation with-without --judge-model haiku --no-publish
+python3 tools/run-evals.py --tag core --ablation with-without --judge-model haiku
 ```
 
-`--tag core` is the twelve guard cases. Drop it for all 33 before a release that touches a
+`--tag core` is the twelve guard cases. Drop it for all 41 before a release that touches a
 skill the core set does not reach — which is most feature releases. Decide from the diff
 which it is, and say which you ran.
 
@@ -63,19 +61,19 @@ without `--check` and include the regenerated mocks in the release commit.
 python3 tools/build-mocks.py --check
 ```
 
-Read the result from `plugins/klicktipp/evals/results/<timestamp>/aggregate-result.json`:
+Read the result from `evals/results/<timestamp>/aggregate-result.json`:
 `aggregates.meanDelta`, `casesPassed`, and any case whose `score` dropped against the
 figures in `evals/README.md`. Report the mean Δ, the pass count and every failing case by
 name. At `runs: 1` a single case's score is not evidence on its own — re-run a surprising
 failure with `--runs 3` before calling it a regression.
 
-### 3. Bump both manifests
+### 3. Bump the three manifests
 
-Same version in both, nowhere else — the version appears only in these two files and in the
+Same version in all three, nowhere else — the version appears only in these files and in the
 changelog heading.
 
 ```bash
-grep -rn '"version"' plugins/klicktipp/.claude-plugin/plugin.json plugins/klicktipp/.codex-plugin/plugin.json
+grep -rn '"version"' plugins/klicktipp/.claude-plugin/plugin.json plugins/klicktipp/.codex-plugin/plugin.json plugins/klicktipp/.cursor-plugin/plugin.json
 ```
 
 ### 4. Write the CHANGELOG entry

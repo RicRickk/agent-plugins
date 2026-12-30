@@ -164,6 +164,7 @@ Guess neither IDs nor operators.
 "Fill in company, industry, LinkedIn profile, communication style" is the `website_enrichment`
 action. It costs per contact. Follow [references/enrichment.md](references/enrichment.md):
 availability and price first, a check for empty results, a pilot contact whose fields you read back.
+If the add-on is missing, say so and stop; do not pass on an upgrade or checkout link.
 
 ## Traps
 
@@ -181,7 +182,8 @@ availability and price first, a check for empty results, a pilot contact whose f
 
 Email **content** (HTML, blocks, styling) → `email`, except regenerating an imported email's plain
 text (templates.md, step 6). Single sends → `newsletter`. Contacts → `contacts`,
-tags → `tags`, fields as such → `custom-fields`.
+tags → `tags`, fields as such → `custom-fields`. Tagging contacts after months without opens or
+clicks is KlickTipp's passive-contact setting, not an automation → `tags`.
 
 ## Before you write
 

@@ -27,7 +27,7 @@ carries a prompt that has the host set both up itself —
 | Plugin | `klicktipp` |
 | Endpoint | `https://mcp.klicktipp.com/mcp` |
 | Tools | newsletters (draft, block-by-block content, audience, sender, test send, dispatch confirmation), automations (graph, actions, templates, their emails and SMS, test sends), split tests, contacts, tags, fields, opt-in processes, images, signatures and sender domains, the statistics of sends, tags and automations, and the account settings |
-| Skills | `account-setup` — from a new account to a first safe newsletter test · `email` — the content of one email, block by block · `newsletter` — draft, audience, sender, dispatch · `splittest` — A/B tests and their arms · `dns-setup` — sending-domain DNS records and verification · `contacts` — contacts, their field values, history and CSV/Excel imports, and the account settings · `tags` — manual tags and who carries them · `custom-fields` — field definitions and their placeholders · `opt-in` — opt-in processes and their confirmation email · `automation` — automations, their actions and templates · `webinaris-webinar` — a complete campaign for a Webinaris auto-webinar and the matching Webinaris settings · `provenexpert-reviews` — a ProvenExpert review campaign after a purchase, wired to the survey's smart tags · `dashboard` — the account's numbers as a readable dashboard: the account overview, sends, tags and their counts, saved reports · `company-context` — the confirmed company snapshot behind customer-facing copy · `signatures` — reusable email signatures and their sender identity · `deliverability-check` — a read-only diagnosis of the account's deliverability · `email-template-generator` — plain business emails |
+| Skills | `account-setup` — from a new account to a first safe newsletter test · `email` — the content of one email, block by block · `newsletter` — draft, audience, sender, dispatch · `splittest` — A/B tests and their arms · `dns-setup` — sending-domain DNS records and verification · `contacts` — contacts, their field values, history and CSV/Excel imports, and the account settings · `tags` — manual tags and who carries them · `custom-fields` — field definitions and their placeholders · `opt-in` — opt-in processes and their confirmation email · `automation` — automations, their actions and templates · `webinaris-webinar` — a complete campaign for a Webinaris auto-webinar and the matching Webinaris settings · `provenexpert-reviews` — a ProvenExpert review campaign after a purchase, wired to the survey's smart tags · `dashboard` — the account's numbers as a readable dashboard: the account overview, sends, tags and their counts, saved reports · `company-context` — the confirmed company snapshot behind customer-facing copy · `signatures` — reusable email signatures and their sender identity · `deliverability-check` — a read-only diagnosis of the account's deliverability · `account-cleanup` — a read-only cleanup analysis of the whole account: orphaned tags, duplicates, inactive contacts · `email-template-generator` — plain business emails |
 | Agents | Claude Code and the Claude directory (`.claude-plugin/`), Codex and ChatGPT (`.codex-plugin/`), Cursor (`.cursor-plugin/`) |
 | Requires | a KlickTipp account |
 
@@ -95,7 +95,7 @@ confirmed in KlickTipp.
 
 ## Installing the skills
 
-With the plugin, nothing to do — all seventeen skills come with it and load themselves.
+With the plugin, nothing to do — all eighteen skills come with it and load themselves.
 Install them on their own only for a host that takes skills as uploads, or to try one
 without the plugin.
 
@@ -134,7 +134,9 @@ a prompt in their own guides, linked at the top of this README.
 .claude-plugin/marketplace.json     the marketplace this repository is, for Claude Code
 .agents/plugins/marketplace.json    the same, where Codex looks for it
 CHANGELOG.md                        one entry per released version, and the release notes
-tools/                              the eval suite's generator scripts, outside the plugin
+evals/                              the behaviour suite: `claude plugin eval` cases, graders and
+                                    MCP mocks, outside the plugin — see evals/README.md
+tools/                              runs the suite and generates its mocks
 SETUP_OPENCODE.md                   the same server and skills in opencode, set up by prompt
 SETUP_OPENCLAW.md                   the same in OpenClaw
 SETUP_LANGDOCK.md                   the same from a Langdock workspace — these three stay out of
@@ -148,16 +150,13 @@ plugins/klicktipp/
 ├── skills/                        shipped with the plugin: account-setup, email, newsletter, splittest, dns-setup,
 │                                   automation, contacts, tags, custom-fields, opt-in, dashboard,
 │                                   company-context, signatures, deliverability-check,
-│                                   email-template-generator, webinaris-webinar, provenexpert-reviews
-├── evals/                          the behaviour suite: `claude plugin eval` cases, graders and
-│                                   MCP mocks for the newsletter flow — see evals/README.md
-│                                   (its two generator scripts live in tools/ at the root,
-│                                   because a plugin ships no executable scripts)
+│                                   email-template-generator, webinaris-webinar, provenexpert-reviews,
+│                                   account-cleanup
 ├── SETUP.md                        walks the agent through the one-time OAuth login
 └── README.md
 ```
 
-Both manifests are validated on every push by
+All three manifests are validated on every push by
 [`.github/workflows/validate.yml`](.github/workflows/validate.yml): `claude
 plugin validate` plus the invariants it does not cover — that the three manifests
 stay at the same version and carry the fields a public listing needs, and that
@@ -190,5 +189,5 @@ support@klick-tipp.com.
 
 Proprietary — see [LICENSE](LICENSE). Use of the KlickTipp service through this
 plugin is governed by the KlickTipp
-[terms](https://www.klicktipp.com/nutzungsbedingungen/) and
-[privacy policy](https://www.klicktipp.com/datenschutzerklarung/).
+[terms](https://www.klicktipp.com/de/nutzungsbedingungen/) and
+[privacy policy](https://www.klicktipp.com/de/datenschutzerklarung/).

@@ -26,9 +26,8 @@ Needed: ProvenExpert account and KlickTipp plugin signed in. You make the Proven
 yourself only if a browser tool is already available in this session; never ask the user to add one.
 
 Build on the `automation` skill for the campaign mechanics and on `email` for mail content. This
-skill adds the order, the template and what is specific to ProvenExpert. The click paths live in
-the KlickTipp knowledge-base article and the ProvenExpert help; read them when you guide the user,
-do not copy them.
+skill adds the order, the template and what is specific to ProvenExpert. The steps
+for guiding the user are in [references/provenexpert-setup.md](references/provenexpert-setup.md).
 
 ## Ground rules
 

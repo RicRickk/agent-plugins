@@ -36,19 +36,17 @@ the block and carries the level inside the descriptor.
 
 ## The rest of the upstream catalog
 
-The family is mirrored in full next to this file, so nothing has to be fetched to read a
-constraint:
+The template, row, column and block schemas are in `simple-schema/`, so nothing has to be fetched
+to read a constraint:
 
 - Layout — `simple_template.schema.json`, `simple_row.schema.json`, `simple_column.schema.json`
 - Blocks — `simple_button.schema.json`, `simple_divider.schema.json`, `simple_html.schema.json`,
   `simple_icons.schema.json`, `simple_image.schema.json`, `simple_list.schema.json`,
   `simple_menu.schema.json`, `simple_paragraph.schema.json`, `simple_title.schema.json`
-- Shared — `definitions.schema.json`, which every one of them references, plus
+- Shared — `definitions.schema.json`, which most of them reference, plus
   `simple_unified.schema.json` with the whole family in one file and `example_valid_request.json`
 
-Only `form_validation_schema.json`, the row metadata and the comment schemas are not here; they
-exist upstream as documentation pages and are worth fetching if a task really needs them.
-
-Mirrors go stale: treat the copy here as a snapshot for orientation and re-fetch upstream before
-relying on a constraint. The stored-document rules in `SKILL.md` do not depend on it — they were
-derived from real stored documents and from the platform's own constants.
+The form validation schema, the row metadata and the comment schemas are not part of this copy.
+Work from the files here and do not load schemas from the internet.
+For an email as it is stored, the rules in `SKILL.md` and `blocks.md` apply: they were derived from
+real stored documents and from the platform's own constants.

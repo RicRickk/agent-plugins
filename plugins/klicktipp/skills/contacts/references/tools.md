@@ -30,7 +30,7 @@ contact is `subscribed` at once and in the audience of the next mailing. **Pitfa
 address is rejected, not resubscribed. An existing address is *updated* — the values passed overwrite
 the old ones, and `alreadyExisted` says so. Counts against the daily import limit. An unknown field
 ID or tag is refused, nothing is skipped. **Before the first call in a conversation** name the
-no-double-opt-in effect and link the [Import Policy](https://www.klicktipp.com/import-policy/) — see
+no-double-opt-in effect and link the [Import Policy](https://www.klicktipp.com/de/import-policy/) — see
 "Import Policy before direct subscription" in the skill.
 
 ### `subscribe-contact-via-opt-in-process` · `unsubscribe-contact`

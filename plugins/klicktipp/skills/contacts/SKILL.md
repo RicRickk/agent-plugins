@@ -28,7 +28,7 @@ Choose the creation path from the user's goal. The tools in this table act on on
 Before the **first** `upsert-subscribed-contact` call in a conversation, tell the user in one short notice — the same one the app's Add Contact modal shows:
 
 - the contact is subscribed **immediately, without double opt-in** and without a confirmation message; supplied values may overwrite existing ones and automations may start;
-- the user confirms they have the consent the [KlickTipp Import Policy](https://www.klicktipp.com/import-policy/) requires.
+- the user confirms they have the consent the [KlickTipp Import Policy](https://www.klicktipp.com/de/import-policy/) requires.
 
 Put the policy link in ordinary user-facing chat text **before** presenting choices or triggering the client's permission dialog. Do not hide it in a choice, code block or tool call: some clients treat selecting a choice as confirmation, even when the link there cannot be opened. Then make the call; the client's own permission dialog is the user's approval. If the client asks and the user declines or cancels, change nothing and do not retry through another tool. Show the notice **once per conversation**: further direct additions in the same conversation need no second KlickTipp-style confirmation — the client's permission choice (once, session, always allow) decides. Do not promise a permission scope the client does not offer, and do not invent an approval argument for this tool.
 
@@ -89,7 +89,8 @@ Convert nothing, estimate nothing. `update-contact-values` takes these forms and
 - `add-contact-history-note` — an internal note, invisible to the contact, starts nothing, and can
   **never be edited or removed**. Show the text before writing it.
 - `search-duplicate-contacts` — read-only; a pair can appear from both sides. Merging or rejecting
-  happens in the app, and a merge deletes the duplicate for good.
+  happens in the app, and a merge deletes the duplicate for good. An account-wide cleanup report
+  (duplicates, inactive contacts, unused tags) → skill `account-cleanup`.
 
 ## Account selection
 

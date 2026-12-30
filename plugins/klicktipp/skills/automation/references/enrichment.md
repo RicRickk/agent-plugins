@@ -14,8 +14,8 @@ on the pilot contact**.
 ## Order
 
 1. **Availability and price.** `get-automation-editor-capabilities` (`actionType:
-   website_enrichment`) says whether the add-on is active; if not, give the upgrade link it returns
-   and stop there.
+   website_enrichment`) says whether the add-on is active; if not, say that the account does not
+   include it and stop there. Do not pass on an upgrade or checkout link.
 2. **Pick the source from what the user has.**
 
    | The user has | Source | Good for |

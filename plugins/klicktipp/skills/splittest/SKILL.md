@@ -49,7 +49,7 @@ again before creation. If the client has no native selection UI or it fails to r
 missing values in one clear text message with numbered choices. Do not describe plain text as
 clickable. In either form, use everyday wording in user-facing questions (for example, “Öffnungen”
 rather than `winnerBy: opens`); keep parameter keys and tool names for internal use unless the user
-asks for them. A skill can request this interaction but cannot guarantee how every Claude client
+asks for them. A skill can request this interaction but cannot guarantee how every client
 renders it.
 
 **Two gates apply first:**

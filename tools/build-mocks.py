@@ -12,7 +12,7 @@ and counts.
 <group>/tools.txt is no longer what a group serves. It stays as the record of which
 tools that skill names, and it feeds the union above.
 
-Layout it reads, below plugins/klicktipp/evals/:
+Layout it reads, below evals/:
     mocks/world.md              the fictional account, shared by every group
     mocks/klicktipp/_tools.json the production tools/list, when tools/refresh-tools.py
                                 has written it (it is not committed)
@@ -23,15 +23,15 @@ and writes <group>/<case>/mocks/klicktipp/_server.md for every case in the group
 
     python3 tools/build-mocks.py [--check]
 
-This script lives outside the plugin folder on purpose: the plugin directory accepts
-Markdown, text, JSON, YAML and a few image formats there, and no executable scripts.
+The suite and its scripts live outside the plugin folder on purpose: the published package
+holds only what a user needs. tools/run-evals.py puts both together for a run.
 
 --check exits 1 when a file on disk differs from what would be written, for CI.
 """
 import json, sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parent.parent / "plugins" / "klicktipp" / "evals"
+root = Path(__file__).resolve().parent.parent / "evals"
 check = "--check" in sys.argv[1:]
 catalogue = root / "mocks" / "klicktipp" / "_tools.json"
 known = (

@@ -6,10 +6,20 @@ their confirmation email, and read its statistics — over the hosted KlickTipp 
 `https://mcp.klicktipp.com/mcp`.
 
 The plugin carries no API key. The endpoint sits behind OAuth and you sign in
-once, interactively, on first use. See [SETUP.md](SETUP.md). The same server and
-skills work without the plugin in [opencode](https://github.com/klicktipp/agent-plugins/blob/main/SETUP_OPENCODE.md),
-[OpenClaw](https://github.com/klicktipp/agent-plugins/blob/main/SETUP_OPENCLAW.md) and [Langdock](https://github.com/klicktipp/agent-plugins/blob/main/SETUP_LANGDOCK.md) — each guide carries
-a prompt that has the host set both up itself.
+once, interactively, on first use. See [SETUP.md](SETUP.md).
+
+## Example prompts
+
+- "Show me my opt-in processes and which of them use double opt-in." — reads only.
+- "How did my last five newsletters perform?" — reads the lifetime statistics of
+  each send and names the basis of each rate.
+- "Write a newsletter: 20% off all garden furniture until the end of the month, code
+  SUMMER20, button to https://example.com/sale. Show me subject and text first, do not
+  save or send anything yet." — drafts the copy; saving it as a KlickTipp draft, testing and
+  sending are separate steps you confirm.
+- "Which DNS records are still missing for my sending domain, and what does each
+  one do?" — reads the record table with the result of the last check and explains
+  the entries you make at your DNS host.
 
 ## Tools
 
@@ -57,9 +67,9 @@ No KlickTipp tool writes DNS. The `dns-setup` skill reads the records from Klick
 | `validate-email-editor-content` | review the assembled email before it is published |
 | `publish-newsletter-email-content` | make the reviewed body the one a dispatch would send |
 | `preview-personalized-newsletter` | the published newsletter for one contact, placeholders and signature filled — sends nothing |
-| `email-<block>-add` | add one block: paragraph, heading, text, button, image, list, divider, spacer, row, table, menu, social, icons, video, HTML |
-| `email-<block>-write` | change the content of an existing block of that kind |
-| `email-<block>-style-write` | change the styling of a block, a column, a row or the page |
+| `add-email-editor-<block>` | add one block: paragraph, heading, text, button, image, list, divider, spacer, row, table, menu, social, icons, video, HTML |
+| `update-email-editor-<block>` | change the content of an existing block of that kind |
+| `update-email-editor-<block>-style` | change the styling of a block, a column, a row or the page |
 | `move-email-editor-block`, `remove-email-editor-block` | move a block within the document, or take it out |
 | `search-email-editor-placeholders` | the placeholders one email can carry, with the IDs of the account's own — look them up instead of guessing |
 | `get-email-editor-rich-text-content` · `replace-email-editor-rich-text-content` | read and replace the whole body of an email from the previous HTML editor — no publish step, the next send carries it |
@@ -301,13 +311,20 @@ deliverability: sending readiness, domain records, sender identity, opt-in
 processes, bounces, complaints and unsubscribes, and what to fix first. It
 changes and sends nothing.
 
+`skills/account-cleanup` — a read-only cleanup analysis of the whole account in
+four groups: orphaned tags, technical or campaign-relevant tags, likely duplicate
+contacts and inactive contacts, with a prioritised recommendation. Afterwards it
+carries out only single confirmed steps: deleting an orphaned manual tag, marking
+inactive contacts with a new tag, setting up the passive-contacts setting.
+
 `skills/email-template-generator` — writes the plain business emails that are
 not newsletters: cold outreach, support replies, follow-ups, declines. No HTML,
 no layout.
 
 The tool-focused skills carry `references/` folders with the tools they use,
-their answer shapes and their pitfalls. `dns-setup` has no `references/`. `account-setup`, `email`, `newsletter`, `splittest`, `dashboard`, `dns-setup`, `company-context`, `signatures`, `deliverability-check`, `webinaris-webinar` and `provenexpert-reviews` are in English; the
-others are in German, like the editor itself.
+their answer shapes and their pitfalls. `dns-setup` has no
+`references/`. All skills are written in English except
+`email-template-generator`, which is in German.
 
 **The server serves more than the skills describe.** Calendars, countdowns,
 smart links, tagging pixels, website feedback forms, saved contact audiences,
@@ -321,28 +338,9 @@ for separately and the work on it is deferred, and the editor offers the block
 only inside an automation — so a newsletter cannot get one at all. Blocks that already exist
 stay readable, movable and removable.
 
-## Evals
-
-`evals/` holds a behaviour suite for the newsletter flow, run with
-[`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals): eight
-cases — six where the skills should fire, two where they should not — graded on
-the outcome, each one run both with and without the plugin so the headline
-number is the uplift the plugin buys.
-
-```bash
-cd plugins/klicktipp
-claude plugin eval . --ablation with-without --judge-model haiku --no-publish
-```
-
-No real account is touched: `evals/mocks/klicktipp/` stands in for the MCP
-server with a fictional account, and carries the saved `tools/list` of the
-production server so the mock answers with the real schemas. Details, the case
-table and how to refresh that list are in
-[evals/README.md](evals/README.md).
-
 ## Support
 
 support@klick-tipp.com ·
 [Documentation](https://developers.klicktipp.com/mcp-tools) ·
-[Privacy policy](https://www.klicktipp.com/datenschutzerklarung/) ·
-[Terms](https://www.klicktipp.com/nutzungsbedingungen/)
+[Privacy policy](https://www.klicktipp.com/de/datenschutzerklarung/) ·
+[Terms](https://www.klicktipp.com/de/nutzungsbedingungen/)

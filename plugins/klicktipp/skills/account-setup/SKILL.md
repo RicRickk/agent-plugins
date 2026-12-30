@@ -1,6 +1,6 @@
 ---
 name: "account-setup"
-description: "Guide or assess initial KlickTipp account setup, sending readiness and the first safe newsletter test; explain a product-confirmed upgrade path when the selected account lacks MCP access. Use for onboarding, “KlickTipp einrichten”, readiness questions or continuing setup. Route named objects to their specialist skills."
+description: "Guide or assess initial KlickTipp account setup, sending readiness and the first safe newsletter test; explain why the selected account lacks MCP access. Use for onboarding, “KlickTipp einrichten”, readiness questions or continuing setup. Route named objects to their specialist skills."
 ---
 
 # KlickTipp account setup
@@ -12,10 +12,10 @@ For a readiness question, inspect and report without changing the account. Durin
 ## Establish scope and access
 
 - Identify the selected account and whether the customer wants MCP access, sending readiness, or both. A successful sign-in is not proof that this account may use AI/MCP. A skill cannot itself make a chat open automatically after plugin installation; treat any proposed onboarding gate as a separate client capability to verify.
-- Read the current account/capability response and its live tool contract. Treat product-provided eligibility, available plan, required plan, upgrade destination, and retry guidance as the source of truth. Do not infer entitlements from a plan name or from `validate-account-sending-readiness`.
-- If the product explicitly says this account may upgrade to enable MCP, say so plainly and give its returned upgrade link in text. Explain that the customer must complete the account change; do not book or purchase on their behalf.
-- If the refusal concerns authentication, account selection, permissions, a blocked account, a limit, or a temporary error, explain that actual issue and its supplied remedy. Do not present an upgrade as the fix unless the product response confirms it.
-- After the customer reports an upgrade, retry a suitable read-only access check. If access is not yet available, use the current response to explain whether to reconnect, wait, or contact support. Never ask for a password, API key, billing data, or a screenshot of secrets in chat.
+- Read the current account/capability response and its live tool contract. Treat product-provided eligibility, available plan, required plan, and retry guidance as the source of truth. Do not infer entitlements from a plan name or from `validate-account-sending-readiness`.
+- If the product explicitly says the current plan does not include MCP access, say so plainly and name the plan it returns as required. The customer makes any account change themselves in KlickTipp. Do not promote an upgrade, pass on a link that opens an upgrade or checkout page, or book on their behalf; a returned link to a page that only describes the plans is fine.
+- If the refusal concerns authentication, account selection, permissions, a blocked account, a limit, or a temporary error, explain that actual issue and its supplied remedy. Do not name a plan as the cause unless the product response confirms it.
+- After the customer reports a plan change, retry a suitable read-only access check. If access is not yet available, use the current response to explain whether to reconnect, wait, or contact support. Never ask for a password, API key, billing data, or a screenshot of secrets in chat.
 
 When account capability details are unavailable, state what can be verified and what is missing. Do not invent current prices, tariff rules, or a generic checkout URL. Keep the guidance usable in clients without widgets.
 

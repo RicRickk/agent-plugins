@@ -1,6 +1,6 @@
 {
   "name": "klicktipp",
-  "version": "0.36.9",
+  "version": "0.37.3",
   "description": "KlickTipp toolkit: write, review and prepare KlickTipp email newsletters — drafts, block-by-block content, audience, sender, test sends and the dispatch confirmation — build and change its automations from a blank draft or a template, manage contacts, tags, custom fields and the opt-in processes of the account with their confirmation email, and read the statistics of its sends, tags and automations, over the KlickTipp MCP server.",
   "author": {
     "name": "Klick-Tipp Limited",
@@ -27,18 +27,19 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "KlickTipp",
-    "shortDescription": "Write, review and prepare KlickTipp email newsletters block by block, and read the account's opt-in processes. The actual dispatch is always confirmed by a person in KlickTipp.",
-    "longDescription": "Connects to the KlickTipp MCP server (https://mcp.klicktipp.com/mcp, OAuth). Create and review newsletters, edit email content block by block, manage split tests, contacts, tags, fields, opt-in processes and automations, and inspect their statistics. Newsletter dispatch and automation activation wait for a person to confirm. Seventeen skills ship with the plugin, including account-setup for a first usable setup, company-context for the confirmed company behind customer-facing copy, signatures for reusable sender identities, deliverability-check for a read-only deliverability diagnosis, webinaris-webinar for Webinaris auto-webinar campaigns, provenexpert-reviews for ProvenExpert review campaigns and dns-setup for sending-domain records and verification. The KlickTipp server reads the required DNS records; the skill explains them while the owner enters them at their DNS host, then checks them in KlickTipp.",
+    "shortDescription": "Email marketing in KlickTipp",
+    "longDescription": "Connects to the KlickTipp MCP server (https://mcp.klicktipp.com/mcp, OAuth). Create and review newsletters, edit email content block by block, manage split tests, contacts, tags, fields, opt-in processes and automations, and inspect their statistics. Newsletter dispatch and automation activation wait for a person to confirm. Eighteen skills ship with the plugin, including account-setup for a first usable setup, company-context for the confirmed company behind customer-facing copy, signatures for reusable sender identities, deliverability-check for a read-only deliverability diagnosis, webinaris-webinar for Webinaris auto-webinar campaigns, provenexpert-reviews for ProvenExpert review campaigns, account-cleanup for a read-only account cleanup analysis and dns-setup for sending-domain records and verification. The KlickTipp server reads the required DNS records; the skill explains them while the owner enters them at their DNS host, then checks them in KlickTipp.",
     "developerName": "KlickTipp",
-    "category": "Developer Tools",
+    "category": "Productivity",
     "capabilities": [
       "Interactive",
       "Read",
       "Write"
     ],
     "websiteURL": "https://app.klicktipp.com",
-    "privacyPolicyURL": "https://www.klicktipp.com/datenschutzerklarung/",
-    "termsOfServiceURL": "https://www.klicktipp.com/nutzungsbedingungen/",
+    "supportURL": "https://www.klicktipp.com/support/",
+    "privacyPolicyURL": "https://www.klicktipp.com/de/datenschutzerklarung/",
+    "termsOfServiceURL": "https://www.klicktipp.com/de/nutzungsbedingungen/",
     "defaultPrompt": [
       "Show me my opt-in processes and which of them use double opt-in.",
       "Create a newsletter draft for my webinar list, write it, and send a test to my own address.",

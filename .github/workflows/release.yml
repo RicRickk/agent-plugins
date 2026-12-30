@@ -68,6 +68,9 @@ jobs:
       - name: Manifests agree
         run: python3 .github/scripts/check_manifests.py
 
+      - name: Package holds nothing the directory refuses
+        run: python3 .github/scripts/check_package.py
+
       - name: Release notes from the changelog
         run: |
           python3 .github/scripts/release_notes.py "${{ steps.v.outputs.version }}" > notes.md

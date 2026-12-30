@@ -1,25 +1,89 @@
 # Changelog
 
-One entry per released version. Both manifests — `.claude-plugin/plugin.json` and
-`.codex-plugin/plugin.json` — carry the same version, and every version is a tag in this
+One entry per released version. All three manifests — `.claude-plugin/plugin.json`,
+`.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json` — carry the same version, and every version is a tag in this
 repository.
 
 The production plugin takes changes from the internal staging plugin where applicable.
 This repository has its own version tags; each published version has its own entry here.
 
-## 0.36.9 — 2026-12-17
+## 0.37.3 — 2026-12-23
 
-- **Package cleaned up for the Claude plugin directory review** (MCAEM-116; 0.36.6 was
-  refused).
+- **Package prepared for the Claude and OpenAI directory reviews** (MCAEM-116).
   - `dns-setup` no longer ships hoster guides and no longer offers DNS-provider MCP servers,
     command-line clients or installers. It explains each record, lists the common mistakes at
     any DNS host and checks the records in KlickTipp.
   - `provenexpert-reviews` no longer fetches help pages at runtime; browser-tool wording in
     `provenexpert-reviews` and `webinaris-webinar` no longer names a specific extension;
-    `company-context` no longer lists Claude memory as a source.
-  - New CI step `.github/scripts/check_package.py`: undeclared MCP servers, package installs,
-    download-and-run and offers of other connectors fail validation.
-- New dns-setup eval case (02) and the plugin icon in `.claude-plugin/`.
+    `company-context` no longer lists memory as a source.
+  - `account-setup` and `automation` (AI enrichment) say when a plan or add-on is
+    missing, and no longer pass on an upgrade link.
+  - `email`, `splittest` and `dashboard` describe what a client can do instead of naming one.
+  - `email` works from the schema files in the package and no longer suggests loading them again
+    from the internet. The plugin README has example prompts.
+- **Links that lacked `/de/` work again:** privacy policy and terms (manifests, READMEs, license),
+  the DNS setup page in `dns-setup` and the import policy in `contacts`.
+- **Manifests.** The Claude manifest names its icon. The Codex manifest has a short description
+  within 30 characters, a support link and the category Productivity.
+- **The eval suite no longer ships.** It moved from `plugins/klicktipp/evals/` to `evals/`;
+  `tools/run-evals.py` runs it. New case `dns-setup/02-hoster-ohne-fremde-tools`.
+- `SETUP.md` covers only the plugin's own sign-in; the guides for opencode, OpenClaw and
+  Langdock stay at the repository root. The desktop app workaround is gone, and `SETUP.md` and
+  the README use the current tool names.
+- New CI step `.github/scripts/check_package.py`: undeclared MCP servers, package installs,
+  download-and-run, offers of other connectors and a shipped eval suite fail validation.
+
+## 0.37.0 — 2026-12-02
+
+- **`email` references point at files that exist.** Six links in `references/authoring.md`,
+  `existing-html.md` and `styling.md` read `references/blocks.md`, `references/html-authoring.md`,
+  `references/document-skeleton.json` and `references/simple-schema/`. The files sit next to them,
+  so the links resolved to `email/references/references/…`; they now name the sibling directly.
+- **Two count limits dropped, the brevity they asked for kept.** The HTML output note in
+  `email/SKILL.md` is "a short note" instead of "at most two sentences"; the exploratory brief in
+  `newsletter/SKILL.md` stays "one short question" without "at most four parts".
+- **The content-replacement failure is told in the present tense** (`email/SKILL.md`,
+  `references/content-replacement.md`). Rule and failure pattern are unchanged.
+- All from a prompt audit of the seventeen skills. The pinned date in
+  `references/adding-blocks.md` stays: the retired tool names there keep an agent from inventing them.
+
+- **New skill `account-cleanup`: a read-only cleanup analysis of the whole account** (MCAEM-242).
+  It sorts the account into four groups — orphaned tags, technical or campaign-relevant tags,
+  likely duplicate contacts and inactive contacts — each with its criterion, and ends with a
+  prioritised recommendation. A tag is classified by `get-tag` (contacts, `usedBy`, test-contact
+  and passive-contact role), never by its name; tags still on contacts but used by nothing are
+  marked unsure, because an external tool may still set them. Inactive contacts come from the
+  account's passive-contacts setting; where none is set, the skill offers to set it up and says
+  that look-alike tags are no current count. Not opening is never a reason to delete a contact.
+  Afterwards it carries out only single confirmed steps: deleting an orphaned manual tag, marking
+  inactive contacts with a new tag, and setting up the passive-contacts setting as `tags`
+  describes it. The tag inventory follows `search-tags` pages, so accounts with more than 200
+  manual tags are read in full.
+- **`tags`, `contacts`: an account-wide cleanup routes to `account-cleanup`.** The passive-contact
+  tag itself stays with `tags`.
+
+## 0.36.7 — 2026-12-10
+
+- **`tags` offers a universal tag for the passive-contact setting** (MCAEM-522).
+  - `create-manual-tag` creates a universal tag with `multiValue: false` since MCAEM-420. The
+    skill no longer says the tools cannot create one; it sets `false` only when the user asks
+    for a universal tag or a setting requires one, keeps the default otherwise, and reads the
+    type back. Without `multiValue` in the schema it says a universal tag cannot be created here.
+  - New section on the tag for inactive contacts: KlickTipp's own setting
+    (`passiveContactTag`, 1–6 months) comes before building an automation; how the nightly run
+    tags and untags; that tagging starts automations on that tag. If the chosen tag is
+    multidimensional, the skill says so and offers a new universal tag; the old tag stays
+    unchanged and is never described as converted. Changing the setting needs approval and a
+    read-back.
+  - `tags/references/tools.md` lists `multiValue` and the account-settings tools.
+- `automation` routes tagging after months without opens or clicks to the passive-contact
+  setting in `tags`; a live test showed "mark inactive contacts automatically" loading `automation`
+  and building a flow.
+- `deliverability-check` routes the passive-contact tag to `tags`; `newsletter` no longer says
+  there is no built-in inactive tag.
+- New eval case `tags/04-passiv-tag-ungeeignet`; tag `105` "Inaktiv alt" (multidimensional)
+  and a passive-contact section in `evals/mocks/world.md`; `get-account-settings` and
+  `update-account-settings` in `evals/tags/tools.txt`. Mocks regenerated.
 
 ## 0.36.6 — 2026-12-02
 

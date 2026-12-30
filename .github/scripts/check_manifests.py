@@ -87,9 +87,15 @@ def main():
     if not (market or {}).get("plugins", [{}])[0].get("category"):
         fail("marketplace.json: the plugin entry has no 'category'")
     for field in ("shortDescription", "longDescription", "developerName", "category",
-                  "privacyPolicyURL", "termsOfServiceURL", "logo"):
+                  "supportURL", "privacyPolicyURL", "termsOfServiceURL", "logo"):
         if not codex.get("interface", {}).get(field):
             fail(f"codex manifest: interface.{field} is missing")
+    # OpenAI accepts a longer text on upload and refuses it at submission
+    if len(codex.get("interface", {}).get("shortDescription", "")) > 30:
+        fail("codex manifest: interface.shortDescription is longer than 30 characters")
+    icon = claude.get("icon")
+    if not icon or not (PLUGIN / icon.removeprefix("./")).is_file():
+        fail(f"claude manifest: icon '{icon}' is missing or does not exist")
 
     # the Claude directory holds every version for review without it, because
     # the plugin talks to a remote MCP server

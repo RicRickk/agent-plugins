@@ -7,7 +7,8 @@ that download code and run it (RUNTIME_FETCH_EXEC). Both kinds of text came
 back into the package more than once, so this check fails the build on them.
 
 Each plugin under plugins/ may name only the MCP servers its own .mcp.json
-declares. Every text file it ships is scanned, evals included.
+declares. Every text file it ships is scanned. The eval suite must stay in evals/ at the
+repository root and out of the package.
 
     python3 .github/scripts/check_package.py
 """
@@ -43,15 +44,11 @@ RULES = [
 OFFER = re.compile(
     r"\b(?:add|adding|install|installing|connect|connecting|offer|set up|configure|prefer|"
     r"enable|suggest|recommend|activate|installier\w*|verbinde\w*|richte|füge|aktivier\w*)\b"
-    r"[^.\n]{0,60}\b(?:MCP server|MCP|connector|CLI|installer|Connector|MCP-Server)\b", re.I)
+    r"[^.\n]{0,60}\b(?:MCP|connectors?|CLIs?|installers?|Konnektor\w*)\b", re.I)
 NEGATION = re.compile(r"\b(?:do not|don't|never|no|nicht|kein\w*)\b[^.;,]*$", re.I)
 ALLOW = {
-    # the plugin's own server, added by hand where the desktop app cannot sign in
-    ("plugins/klicktipp/SETUP.md", "Add the MCP server by hand"),
     # the app's import UI against importing through MCP, not another server
     ("plugins/klicktipp/skills/contacts/references/contact-import.md", "unless the user requires MCP"),
-    # upgrading the KlickTipp account to get KlickTipp's own MCP access
-    ("plugins/klicktipp/skills/account-setup/SKILL.md", "may upgrade to enable MCP"),
 }
 
 
@@ -67,6 +64,8 @@ def main():
     problems = []
     for plugin in sorted(p for p in PLUGINS.iterdir() if p.is_dir()):
         allowed = declared_hosts(plugin)
+        if (plugin / "evals").exists():
+            problems.append(f"{plugin.relative_to(ROOT)}/evals: the eval suite must not ship, keep it in evals/")
         for path in sorted(plugin.rglob("*")):
             if not path.is_file() or path.suffix.lower() not in TEXT:
                 continue

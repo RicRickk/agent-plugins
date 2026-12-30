@@ -46,15 +46,14 @@ picking blind. So never answer a template request with prose.
    catalogue thumbnail, so what is approved here is what gets written. Reads only — no email is
    touched.
 
-   **When no picture appears, showing it is still your job.** A host without MCP Apps (Claude
-   Code, Codex) receives only `contentHtml` — the rendered design as a complete HTML page. That is
+   **When no picture appears, showing it is still your job.** A client without MCP Apps
+   receives only `contentHtml` — the rendered design as a complete HTML page. That is
    not a dead end and not a reason to fall back to names:
 
-   | Environment | Way |
+   | The client can | Way |
    | --- | --- |
-   | Claude Code | one page, published with the `Artifact` tool |
-   | claude.ai | one artifact directly in the reply |
-   | without artifacts (e.g. Codex) | write the `.html`, open it if a browser is at hand, name the path |
+   | show an HTML page itself | one page, shown or published there |
+   | only write files | write the `.html`, open it if a browser is at hand, name the path |
 
    - **One page for all candidates.** Each unmodified `contentHtml` goes into its own
      `<iframe srcdoc="…">` (escape for the enclosing attribute without changing the HTML value),
